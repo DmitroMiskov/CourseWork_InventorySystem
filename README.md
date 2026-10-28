@@ -1,4 +1,4 @@
-# 📦 Інтелектуальна система складського обліку та оптимізації запасів (Warehouse DSS & Inventory System)
+# 📦 Інтелектуальна веб-орієнтована система управління запасами підприємства з використанням машинного навчання для прогнозування попиту
 
 [![.NET 9](https://img.shields.io/badge/.NET-9.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![React 19](https://img.shields.io/badge/React-19.0-61DAFB?logo=react&logoColor=black)](https://react.dev/)

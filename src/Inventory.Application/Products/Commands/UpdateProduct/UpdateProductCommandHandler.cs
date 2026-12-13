@@ -22,7 +22,7 @@ namespace Inventory.Application.Products.Commands.UpdateProduct
                 return;
             }
 
-            // 👇 УВАГА НА ЦІ РЯДКИ! 
+            // Оновлення основних реквізитів товару 
             // Зліва — назви з Product.cs (Сутність)
             // Справа — назви з Command (те, що прийшло з React)
 
@@ -31,7 +31,7 @@ namespace Inventory.Application.Products.Commands.UpdateProduct
             entity.Description = request.Description;
             entity.Price = request.Price;
             
-            // 👇 ГОЛОВНЕ ВИПРАВЛЕННЯ:
+            // Оновлення ціни та мінімального порогу залишку
             entity.MinStock = request.MinStockLevel;      // MinStock = MinStockLevel
             entity.Unit = request.UnitOfMeasurement;      // Unit = UnitOfMeasurement
             entity.Quantity = request.Quantity;

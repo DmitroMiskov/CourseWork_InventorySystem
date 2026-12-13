@@ -9,13 +9,13 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        // 👇 ГОЛОВНА ЗМІНА ТУТ:
+        // Проксування API-запитів на серверне ядро
         target: 'http://inventory-api:8080', 
         changeOrigin: true,
         secure: false,
       },
       '/images': {
-         // 👇 І ТУТ ТАКОЖ:
+         // Проксування статичних зображень товарів
          target: 'http://inventory-api:8080',
          changeOrigin: true,
          secure: false,

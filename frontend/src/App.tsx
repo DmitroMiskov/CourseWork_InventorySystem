@@ -50,7 +50,7 @@ import type { CustomJwtPayload } from './types/inventory';
 export type ViewType = 'list' | 'categories' | 'warehouses' | 'dashboard' | 'partners' | 'purchaseOrders' | 'intelligence' | 'admin' | 'auditLog' | 'inventoryAudit' | 'reports';
 
 function App() {
-  // КРОК 1: Функція для отримання початкового стану (працює синхронно)
+  // Ініціалізація стану автентифікації з локального сховища
   const getInitialState = () => {
     const token = localStorage.getItem('token');
     if (!token) return { auth: false, role: '', name: '' };

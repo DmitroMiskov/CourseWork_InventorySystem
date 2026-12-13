@@ -94,7 +94,7 @@ namespace Inventory.API.Controllers
             return Unauthorized();
         }
 
-        // 👇 1. Отримати список усіх користувачів (тільки Адміністратор)
+        // Отримати список усіх користувачів (лише Адміністратор)
         [HttpGet("users")]
         [Authorize(Roles = "Admin, admin")]
         public async Task<IActionResult> GetUsers()
@@ -119,7 +119,7 @@ namespace Inventory.API.Controllers
             return Ok(userList);
         }
 
-        // 👇 2. Видалити користувача (Звільнення - тільки Адміністратор)
+        // Видалити користувача (лише Адміністратор)
         [HttpDelete("users/{id}")]
         [Authorize(Roles = "Admin, admin")]
         public async Task<IActionResult> DeleteUser(string id)

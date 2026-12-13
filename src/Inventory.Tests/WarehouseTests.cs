@@ -291,7 +291,7 @@ namespace Inventory.Tests
             var controller = CreateController(context, notifier, auditService);
             var (wh1, wh2, product) = await SeedWarehousesAndProductAsync(context);
 
-            // Крок 1: Відправка в дорогу (InTransit)
+            // Відправка товару в дорогу (InTransit)
             var transferDto = new CreateWarehouseTransferDto
             {
                 FromWarehouseId = wh1.Id,
@@ -315,7 +315,7 @@ namespace Inventory.Tests
             Assert.Equal(20, kyivStock.Quantity); // 40 - 20 = 20
             Assert.Equal(10, lvivStock.Quantity); // Ще не надійшло
 
-            // Крок 2: Приймання на складі одержувачі
+            // Приймання товару на складі призначення
             var receiveRes = await controller.ReceiveTransfer(created.Id);
             var okRes = Assert.IsType<OkObjectResult>(receiveRes.Result);
             var receivedDto = Assert.IsType<WarehouseTransferDto>(okRes.Value);

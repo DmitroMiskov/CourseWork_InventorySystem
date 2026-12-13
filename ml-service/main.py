@@ -51,9 +51,7 @@ def health_check():
         "description": "Decision Support System (DSS) Inference Engine"
     }
 
-# ==========================================
 # 1. Прогнозування попиту (Demand Forecasting)
-# ==========================================
 @app.post("/api/forecast/what-if", response_model=WhatIfScenarioResponse, tags=["Прогнозування"])
 def simulate_forecast_what_if(request: WhatIfScenarioRequest):
     """
@@ -99,9 +97,7 @@ def predict_product_demand(
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Помилка генерації прогнозу: {str(e)}")
 
-# ==========================================
 # 2. Радар закупівель (Procurement Radar)
-# ==========================================
 @app.get("/api/procurement/radar", response_model=ProcurementRadarResponse, tags=["Оптимізація запасів"])
 def get_procurement_radar(
     service_level_z: float = Query(default=1.65, description="Квантиль надійності (Z=1.65 для 95% надійності)"),
@@ -133,9 +129,7 @@ def calculate_custom_procurement_radar(request: ProcurementRadarRequest):
         holding_rate=request.holding_cost_rate_h
     )
 
-# ==========================================
 # 3. Аналітика ABC-XYZ (Портфельний аналіз)
-# ==========================================
 @app.get("/api/analytics/abc-xyz", response_model=AbcXyzResponse, tags=["Аналітика асортименту"])
 def get_abc_xyz_analysis(
     period_days: int = Query(default=180, description="Період аналізу в днях")
@@ -152,9 +146,7 @@ def post_abc_xyz_analysis(request: Optional[AbcXyzRequest] = None):
     products = request.products if request and request.products else None
     return calculate_abc_xyz(products=products, period_days=period)
 
-# ==========================================
 # 4. Демонстраційний датасет (10 товарів)
-# ==========================================
 @app.get("/api/sample-dataset/products", tags=["Експериментальні дані"])
 def get_sample_products():
     """Отримання списку 10 еталонних товарів з дипломного дослідження."""
@@ -166,9 +158,7 @@ def get_sample_product_history(sku: str, days: int = Query(default=180, ge=30, l
     meta = get_benchmark_by_sku(sku)
     return generate_product_timeseries(meta, days=days)
 
-# ==========================================
 # 5. Інтелектуальний AI-Копілот складу (Warehouse Copilot)
-# ==========================================
 @app.post("/api/copilot/chat", response_model=CopilotChatResponse, tags=["AI-Копілот"])
 def chat_with_warehouse_copilot(request: CopilotChatRequest):
     """

@@ -15,9 +15,7 @@ using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ==========================================
 // 1. РЕЄСТРАЦІЯ СЕРВІСІВ
-// ==========================================
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
@@ -146,14 +144,10 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-// ==========================================
 // 2. БУДУЄМО ПРОГРАМУ
-// ==========================================
 var app = builder.Build();
 
-// ==========================================
 // 3. ІНІЦІАЛІЗАЦІЯ БД ТА PIPELINE
-// ==========================================
 
 using (var scope = app.Services.CreateScope())
 {

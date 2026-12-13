@@ -277,9 +277,7 @@ export const WarehousesPage: React.FC<Props> = ({ isAdmin = false, isManager = f
     return transfers.filter(t => t.fromWarehouseId === selectedWarehouseId || t.toWarehouseId === selectedWarehouseId);
   }, [transfers, selectedWarehouseId]);
 
-  // -------------------------------------------------------------
   // Warehouse CRUD Actions
-  // -------------------------------------------------------------
   const handleOpenCreateWarehouse = () => {
     setEditWhId(null);
     setWhName('');
@@ -363,9 +361,7 @@ export const WarehousesPage: React.FC<Props> = ({ isAdmin = false, isManager = f
     }
   };
 
-  // -------------------------------------------------------------
   // Transfers Actions
-  // -------------------------------------------------------------
   const handleOpenCreateTransfer = () => {
     if (warehouses.length < 2) {
       setError('Для створення переміщення потрібно щонайменше 2 діючих склади');
@@ -498,9 +494,7 @@ export const WarehousesPage: React.FC<Props> = ({ isAdmin = false, isManager = f
     }
   };
 
-  // -------------------------------------------------------------
   // Location Zone Dialog Action
-  // -------------------------------------------------------------
   const handleOpenEditLocation = (stockId: string, productName: string, warehouseName: string, locationZone?: string | null, minStock?: number | null) => {
     setLocStockId(stockId);
     setLocProductName(productName);
@@ -532,9 +526,7 @@ export const WarehousesPage: React.FC<Props> = ({ isAdmin = false, isManager = f
     }
   };
 
-  // -------------------------------------------------------------
   // Workspace (Single Warehouse) Action Handlers
-  // -------------------------------------------------------------
   const handleEnterWarehouse = async (warehouseId: string) => {
     setSelectedWarehouseId(warehouseId);
     setLoading(true);

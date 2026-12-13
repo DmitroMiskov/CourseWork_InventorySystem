@@ -36,7 +36,7 @@ namespace Inventory.API.Controllers
         }
 
         // GET: api/products
-        // 👇 Доступно ВСІМ (User + Admin), бо тут немає уточнення Roles
+        // Доступно для всіх авторизованих користувачів
         [HttpGet]
         public async Task<IActionResult> GetAll(
             [FromQuery] int? pageNumber, 
@@ -67,7 +67,7 @@ namespace Inventory.API.Controllers
         }
 
         // POST: api/products
-        // 👇 Тільки АДМІН та МЕНЕДЖЕР можуть створювати товари
+        // Створення товару (Адміністратор або Менеджер)
         [HttpPost]
         [Authorize(Roles = "Admin, admin, Manager, manager")]
         public async Task<IActionResult> Create(CreateProductCommand command)
@@ -96,7 +96,7 @@ namespace Inventory.API.Controllers
         }
 
         // DELETE: api/products/{id}
-        // 👇 Тільки АДМІН може безповоротно видаляти товари
+        // Видалення товару (лише Адміністратор)
         [HttpDelete("{id}")]
         [Authorize(Roles = "Admin, admin")]
         public async Task<IActionResult> Delete(Guid id)
@@ -126,7 +126,7 @@ namespace Inventory.API.Controllers
         }
 
         // PUT: api/products/{id}
-        // 👇 АДМІН та МЕНЕДЖЕР можуть редагувати дані товару
+        // Оновлення даних товару (Адміністратор або Менеджер)
         [HttpPut("{id}")]
         [Authorize(Roles = "Admin, admin, Manager, manager")]
         public async Task<IActionResult> Update(Guid id, UpdateProductCommand command)
@@ -160,7 +160,7 @@ namespace Inventory.API.Controllers
         }
 
         // POST: api/products/import
-        // 👇 АДМІН та МЕНЕДЖЕР можуть імпортувати номенклатуру
+        // Масовий імпорт номенклатури (Адміністратор або Менеджер)
         [HttpPost("import")]
         [Authorize(Roles = "Admin, admin, Manager, manager")]
         public async Task<IActionResult> Import(IFormFile file)
@@ -248,7 +248,7 @@ namespace Inventory.API.Controllers
         }
 
         // POST: api/products/upload-image
-        // 👇 АДМІН та МЕНЕДЖЕР можуть завантажувати фото
+        // Завантаження зображення товару (Адміністратор або Менеджер)
         [HttpPost("upload-image")]
         [Authorize(Roles = "Admin, admin, Manager, manager")]
         public async Task<IActionResult> UploadImage(IFormFile file)

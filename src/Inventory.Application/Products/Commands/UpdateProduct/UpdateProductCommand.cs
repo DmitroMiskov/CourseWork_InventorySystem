@@ -10,7 +10,7 @@ namespace Inventory.Application.Products.Commands.UpdateProduct
         public string Description { get; init; } = string.Empty;
         public decimal Price { get; init; }
         
-        // 👇 ДОДАЄМО ЦІ ДВА ПОЛЯ, яких не вистачало для компіляції
+        // Поля ціни та мінімального залишку товару
         public int MinStockLevel { get; init; }
         public string UnitOfMeasurement { get; init; } = string.Empty;
         public int Quantity { get; init; }
